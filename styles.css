@@ -1,0 +1,52 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#000;--display:#fff;--btn-num:#333;--btn-num-active:#737373;--btn-func:#a5a5a5;--btn-func-active:#d9d9d9;--btn-op:#ff9500;--btn-op-active:#ffc966}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;background:var(--bg);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;-webkit-tap-highlight-color:transparent;overflow:hidden;position:relative}
+.calculator{width:100%;max-width:320px;position:relative;z-index:10}
+.display{padding:20px 15px;text-align:right;min-height:140px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end}
+.expression{color:#888;font-size:24px;margin-bottom:8px;min-height:30px}
+.display-value{color:var(--display);font-size:70px;font-weight:300;line-height:1;transition:font-size .1s;word-break:break-word}
+.display-value.small{font-size:50px}
+.display-value.smaller{font-size:36px}
+
+/* 圣诞节特效字体 */
+.display-value.christmas{
+    font-family:'Mountains of Christmas',cursive;
+    font-size:38px;
+    font-weight:700;
+    color:#ffffff;
+    text-shadow:0 0 10px rgba(255,255,255,0.8),0 0 20px rgba(255,255,255,0.5);
+    letter-spacing:2px;
+}
+
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.btn{aspect-ratio:1;border:none;border-radius:50%;font-size:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;transition:transform .1s}
+.btn:active{transform:scale(0.95)}
+.btn-number{background:var(--btn-num);color:#fff}
+.btn-number:active{background:var(--btn-num-active)}
+.btn-zero{grid-column:span 2;border-radius:40px;aspect-ratio:auto;height:72px;justify-content:flex-start;padding-left:28px}
+.btn-function{background:var(--btn-func);color:#000}
+.btn-function:active{background:var(--btn-func-active)}
+.btn-operator{background:var(--btn-op);color:#fff}
+.btn-operator:active{background:var(--btn-op-active)}
+.btn-operator.selected{background:#fff;color:var(--btn-op)}
+
+/* 圣诞树飘落效果 */
+.christmas-trees{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden}
+.tree{position:absolute;top:-60px;font-size:30px;animation:fall linear forwards;opacity:0}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    10%{opacity:1}
+    90%{opacity:1}
+    100%{transform:translateY(100vh) rotate(360deg);opacity:0}
+}
+
+/* 雪花效果 */
+.snowflake{position:absolute;top:-20px;color:#fff;font-size:20px;animation:snow linear forwards;opacity:0.8}
+@keyframes snow{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    10%{opacity:0.8}
+    100%{transform:translateY(100vh) translateX(20px);opacity:0}
+}
+
+@media(max-width:360px){.calculator{max-width:280px}.display-value{font-size:55px}.display-value.christmas{font-size:32px}.btn{font-size:26px}.buttons{gap:10px}.btn-zero{height:60px}}
+@media(min-width:400px){.calculator{max-width:360px}.display-value{font-size:80px}.display-value.christmas{font-size:44px}.btn{font-size:36px}.buttons{gap:14px}.btn-zero{height:80px}}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 圣诞树飘落容器 -->
+    <div id="christmas-trees" class="christmas-trees"></div>
+    
+    <div class="calculator">
+        <div class="display">
+            <div id="expression" class="expression"></div>
+            <div id="display-value" class="display-value">0</div>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-function" data-action="clear">AC</button>
+            <button class="btn btn-function" data-action="toggle-sign">+/-</button>
+            <button class="btn btn-function" data-action="percentage">%</button>
+            <button class="btn btn-operator" data-action="operator" data-value="÷">÷</button>
+            <button class="btn btn-number" data-action="digit" data-value="7">7</button>
+            <button class="btn btn-number" data-action="digit" data-value="8">8</button>
+            <button class="btn btn-number" data-action="digit" data-value="9">9</button>
+            <button class="btn btn-operator" data-action="operator" data-value="×">×</button>
+            <button class="btn btn-number" data-action="digit" data-value="4">4</button>
+            <button class="btn btn-number" data-action="digit" data-value="5">5</button>
+            <button class="btn btn-number" data-action="digit" data-value="6">6</button>
+            <button class="btn btn-operator" data-action="operator" data-value="-">−</button>
+            <button class="btn btn-number" data-action="digit" data-value="1">1</button>
+            <button class="btn btn-number" data-action="digit" data-value="2">2</button>
+            <button class="btn btn-number" data-action="digit" data-value="3">3</button>
+            <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+            <button class="btn btn-number btn-zero" data-action="digit" data-value="0">0</button>
+            <button class="btn btn-number" data-action="decimal">.</button>
+            <button class="btn btn-operator" data-action="equals">=</button>
+        </div>
+    </div>
+    <script src="calculator.js"></script>
+</body>
+</html>
